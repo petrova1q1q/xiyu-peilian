@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>西语陪练 · 商务午餐角色扮演</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #faf7f2; --card: #fff; --ink: #1f2937; --muted: #6b7280;
+    --accent: #c2410c; --accent-soft: #ffedd5; --green: #15803d;
+    --bubble-ai: #fff; --bubble-me: #dcfce7; --line: #e5e7eb;
+  }
+  body { font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; background: var(--bg); color: var(--ink); }
+  .wrap { max-width: 640px; margin: 0 auto; min-height: 100dvh; display: flex; flex-direction: column; }
+  header { padding: 18px 16px 10px; }
+  header h1 { font-size: 22px; }
+  header h1 span { color: var(--accent); }
+  header p { color: var(--muted); font-size: 13px; margin-top: 4px; line-height: 1.5; }
+  main { flex: 1; padding: 0 16px 20px; }
+  .hidden { display: none !important; }
+
+  /* scenario cards */
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; margin-bottom: 12px; }
+  .card h2 { font-size: 16px; margin-bottom: 4px; }
+  .card p { font-size: 13px; color: var(--muted); line-height: 1.55; }
+  .meta { display: flex; gap: 6px; align-items: center; margin: 8px 0 10px; flex-wrap: wrap; }
+  .badge { font-size: 12px; padding: 2px 8px; border-radius: 99px; background: var(--accent-soft); color: var(--accent); }
+  .badge.level-初级 { background: #dcfce7; color: var(--green); }
+  .badge.level-中级 { background: #fef9c3; color: #854d0e; }
+  .client { font-size: 12px; color: var(--muted); }
+  .btn { display: inline-block; border: none; cursor: pointer; font-size: 14px; border-radius: 99px; padding: 10px 18px; background: var(--accent); color: #fff; }
+  .btn:disabled { opacity: .5; cursor: default; }
+  .btn.ghost { background: #fff; color: var(--ink); border: 1px solid var(--line); }
+  .btn.small { padding: 7px 13px; font-size: 13px; }
+
+  /* chat */
+  .chatbar { display: flex; align-items: center; gap: 8px; padding: 12px 16px; border-bottom: 1px solid var(--line); background: var(--card); position: sticky; top: 0; z-index: 5; }
+  .chatbar .t { flex: 1; min-width: 0; }
+  .chatbar .t b { font-size: 15px; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .chatbar .t span { font-size: 12px; color: var(--muted); }
+  .story { background: #fffbeb; border: 1px solid #fde68a; border-radius: 10px; padding: 10px 12px; margin: 12px 16px 0; font-size: 13px; line-height: 1.6; color: #57534e; }
+  .story summary { cursor: pointer; font-weight: 600; color: #92400e; }
+  .msgs { flex: 1; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; overflow-y: auto; }
+  .msg { max-width: 85%; padding: 10px 13px; border-radius: 14px; font-size: 15px; line-height: 1.55; white-space: pre-wrap; word-break: break-word; }
+  .msg.ai { background: var(--bubble-ai); border: 1px solid var(--line); align-self: flex-start; border-bottom-left-radius: 4px; }
+  .msg.me { background: var(--bubble-me); align-self: flex-end; border-bottom-right-radius: 4px; }
+  .msg .who { font-size: 11px; color: var(--muted); display: block; margin-bottom: 3px; }
+  .corr { align-self: flex-end; max-width: 85%; background: #fef3c7; border: 1px solid #fcd34d; border-radius: 10px; padding: 8px 11px; font-size: 13px; line-height: 1.5; }
+  .corr b { color: #92400e; }
+  .corr .fix { color: var(--green); }
+  .typing { color: var(--muted); font-size: 13px; align-self: flex-start; }
+  .vocab { border-top: 1px solid var(--line); background: var(--card); padding: 10px 16px; }
+  .vocab .vt { font-size: 12px; color: var(--muted); margin-bottom: 6px; }
+  .chips { display: flex; gap: 6px; flex-wrap: wrap; }
+  .chip { font-size: 13px; border: 1px solid var(--line); background: #fff; border-radius: 99px; padding: 5px 10px; cursor: pointer; }
+  .chip.used { background: #dcfce7; border-color: #86efac; }
+  .chip b { font-weight: 600; }
+  .chip span { color: var(--muted); font-size: 12px; }
+  .composer { display: flex; gap: 8px; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); background: var(--card); border-top: 1px solid var(--line); }
+  .composer input { flex: 1; min-width: 0; font-size: 15px; padding: 11px 14px; border: 1px solid var(--line); border-radius: 99px; outline: none; }
+  .composer input:focus { border-color: var(--accent); }
+
+  /* summary */
+  .stat { display: flex; gap: 10px; margin: 12px 0; }
+  .stat div { flex: 1; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px; text-align: center; }
+  .stat b { font-size: 22px; display: block; }
+  .stat span { font-size: 12px; color: var(--muted); }
+  .encourage { background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 12px; padding: 14px; font-size: 14px; line-height: 1.6; margin-bottom: 12px; }
+  .corlist { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; font-size: 13px; line-height: 1.7; margin-bottom: 16px; }
+  .row { display: flex; gap: 8px; }
+  .err { background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; border-radius: 10px; padding: 10px 12px; font-size: 13px; margin: 8px 16px 0; }
+  footer { text-align: center; color: var(--muted); font-size: 12px; padding: 12px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ============ HOME ============ -->
+  <div id="view-home">
+    <header>
+      <h1>西语陪练 <span>· 商务午餐</span></h1>
+      <p>你扮演销售 Elías，和 AI 扮演的墨西哥客户 Carlos 一边吃午饭一边聊生意。开口说西语，说错了会有人轻轻纠正你。</p>
+    </header>
+    <main id="scenario-list"><p style="color:var(--muted)">正在加载场景…</p></main>
+    <footer>AI 陪练 · 内容来自你的英西场景语料库 · Merry Shipmas 2026</footer>
+  </div>
+
+  <!-- ============ CHAT ============ -->
+  <div id="view-chat" class="hidden" style="display:flex;flex-direction:column;flex:1;min-height:100dvh">
+    <div class="chatbar">
+      <button class="btn ghost small" id="btn-back">‹ 返回</button>
+      <div class="t"><b id="chat-title"></b><span id="chat-sub"></span></div>
+      <button class="btn small" id="btn-end">结束</button>
+    </div>
+    <details class="story" id="story-box"><summary>情景短文（点开读一读）</summary><div id="story-text" style="margin-top:6px"></div></details>
+    <div id="err-box" class="err hidden"></div>
+    <div class="msgs" id="msgs"></div>
+    <div class="vocab">
+      <div class="vt">本场景生词 · 点一下插进输入框（用过的会变绿）</div>
+      <div class="chips" id="chips"></div>
+    </div>
+    <div class="composer">
+      <input id="input" type="text" placeholder="用西语回复 Carlos…" autocomplete="off" enterkeyhint="send">
+      <button class="btn small" id="btn-hint" title="给一句提示">提示</button>
+      <button class="btn" id="btn-send">发送</button>
+    </div>
+  </div>
+
+  <!-- ============ SUMMARY ============ -->
+  <div id="view-summary" class="hidden">
+    <header><h1>这次练得怎么样</h1><p id="sum-sub"></p></header>
+    <main>
+      <div class="stat">
+        <div><b id="st-turns">0</b><span>对话轮次</span></div>
+        <div><b id="st-vocab">0</b><span>用到的生词</span></div>
+        <div><b id="st-corr">0</b><span>纠正次数</span></div>
+      </div>
+      <div class="encourage" id="encourage">正在生成鼓励…</div>
+      <div class="corlist" id="corlist"></div>
+      <div class="row">
+        <button class="btn" id="btn-again" style="flex:1">再练一次</button>
+        <button class="btn ghost" id="btn-home" style="flex:1">换个场景</button>
+      </div>
+    </main>
+  </div>
+
+</div>
+<script>
+let SCENARIOS = [];
+let cur = null;          // current scenario
+let history = [];        // {role:'user'|'assistant', text}
+let corrections = [];    // {original, fixed, note}
+let usedVocab = new Set();
+
+const $ = (id) => document.getElementById(id);
+const esc = (s) => s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+
+function show(id) {
+  for (const v of ['view-home','view-chat','view-summary']) $(v).classList.toggle('hidden', v !== id);
+  if (id === 'view-chat') $('view-chat').style.display = 'flex'; else $('view-chat').style.display = '';
+  window.scrollTo(0, 0);
+}
+
+async function loadScenarios() {
+  const r = await fetch('/api/scenarios');
+  const d = await r.json();
+  SCENARIOS = d.scenarios || [];
+  const list = $('scenario-list');
+  list.innerHTML = SCENARIOS.map((s) => `
+    <div class="card">
+      <h2>${esc(s.title)}</h2>
+      <p>${esc(s.zh.split('。')[0])}。</p>
+      <div class="meta">
+        <span class="badge level-${esc(s.level)}">${esc(s.level)}</span>
+        <span class="client">${esc(s.client)} · ${s.vocab.length} 个生词</span>
+      </div>
+      <button class="btn" data-start="${esc(s.id)}">开始练习 →</button>
+    </div>`).join('');
+  list.querySelectorAll('[data-start]').forEach((b) => b.onclick = () => startChat(b.dataset.start));
+}
+
+function startChat(id) {
+  cur = SCENARIOS.find((s) => s.id === id);
+  if (!cur) return;
+  history = []; corrections = []; usedVocab = new Set();
+  $('chat-title').textContent = cur.title;
+  $('chat-sub').textContent = `${cur.client} · ${cur.level}`;
+  $('story-text').textContent = cur.es;
+  $('msgs').innerHTML = '';
+  $('err-box').classList.add('hidden');
+  renderChips();
+  addMsg('assistant', cur.opening, cur.client);
+  history.push({ role: 'assistant', text: cur.opening });
+  $('input').value = '';
+  show('view-chat');
+  $('input').focus();
+}
+
+function renderChips() {
+  $('chips').innerHTML = cur.vocab.map((v, i) =>
+    `<button class="chip${usedVocab.has(i) ? ' used' : ''}" data-i="${i}"><b>${esc(v.es)}</b> <span>${esc(v.zh)}</span></button>`).join('');
+  $('chips').querySelectorAll('.chip').forEach((c) => c.onclick = () => {
+    const v = cur.vocab[+c.dataset.i];
+    const inp = $('input');
+    inp.value = (inp.value ? inp.value.replace(/\s+$/, '') + ' ' : '') + v.es;
+    inp.focus();
+  });
+}
+
+function markVocabUsed(text) {
+  const low = text.toLowerCase();
+  cur.vocab.forEach((v, i) => {
+    if (v.es && low.includes(v.es.toLowerCase())) usedVocab.add(i);
+  });
+  renderChips();
+}
+
+function addMsg(role, text, who) {
+  const div = document.createElement('div');
+  div.className = 'msg ' + (role === 'user' ? 'me' : 'ai');
+  div.innerHTML = `<span class="who">${esc(who || (role === 'user' ? '你 Elías' : cur.client))}</span>${esc(text)}`;
+  $('msgs').appendChild(div);
+  $('msgs').scrollTop = $('msgs').scrollHeight;
+}
+
+function addCorrection(c) {
+  const div = document.createElement('div');
+  div.className = 'corr';
+  div.innerHTML = `<b>小纠正</b><br>你说：${esc(c.original)}<br><span class="fix">可以说：${esc(c.fixed)}</span><br>${esc(c.note || '')}`;
+  $('msgs').appendChild(div);
+  $('msgs').scrollTop = $('msgs').scrollHeight;
+}
+
+function showErr(msg) {
+  const e = $('err-box');
+  e.textContent = msg;
+  e.classList.remove('hidden');
+  setTimeout(() => e.classList.add('hidden'), 5000);
+}
+
+async function send() {
+  const inp = $('input');
+  const text = inp.value.trim();
+  if (!text || $('btn-send').disabled) return;
+  inp.value = '';
+  addMsg('user', text, '你 Elías');
+  history.push({ role: 'user', text });
+  markVocabUsed(text);
+  $('btn-send').disabled = true;
+  const typing = document.createElement('div');
+  typing.className = 'typing';
+  typing.textContent = 'Carlos 正在回复…';
+  $('msgs').appendChild(typing);
+  $('msgs').scrollTop = $('msgs').scrollHeight;
+  try {
+    const r = await fetch('/api/chat', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ scenarioId: cur.id, level: cur.level, history, userText: text }),
+    });
+    const d = await r.json();
+    typing.remove();
+    if (!r.ok) throw new Error(d.error || '请求失败');
+    addMsg('assistant', d.reply, cur.client);
+    history.push({ role: 'assistant', text: d.reply });
+    if (d.correction) { corrections.push(d.correction); addCorrection(d.correction); }
+  } catch (e) {
+    typing.remove();
+    showErr('没收到回复：' + e.message + '，请再试一次。');
+  } finally {
+    $('btn-send').disabled = false;
+    $('input').focus();
+  }
+}
+
+async function hint() {
+  if ($('btn-hint').disabled) return;
+  $('btn-hint').disabled = true;
+  $('btn-hint').textContent = '想想…';
+  try {
+    const r = await fetch('/api/hint', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ scenarioId: cur.id, history }),
+    });
+    const d = await r.json();
+    if (!r.ok) throw new Error(d.error || '请求失败');
+    $('input').value = d.suggestion;
+    $('input').focus();
+  } catch (e) {
+    showErr('提示没拿到：' + e.message);
+  } finally {
+    $('btn-hint').disabled = false;
+    $('btn-hint').textContent = '提示';
+  }
+}
+
+async function endSession() {
+  const turns = history.filter((m) => m.role === 'user').length;
+  $('sum-sub').textContent = `场景：${cur.title} · ${cur.client}`;
+  $('st-turns').textContent = turns;
+  $('st-vocab').textContent = `${usedVocab.size}/${cur.vocab.length}`;
+  $('st-corr').textContent = corrections.length;
+  $('corlist').innerHTML = corrections.length
+    ? '<b>本次纠正</b><br>' + corrections.map((c) => `· ${esc(c.original)} → <span style="color:var(--green)">${esc(c.fixed)}</span>（${esc(c.note || '')}）`).join('<br>')
+    : '<b>本次纠正</b><br>没有需要纠正的地方，表达很地道！';
+  show('view-summary');
+  try {
+    const r = await fetch('/api/summary', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ history, corrections }),
+    });
+    const d = await r.json();
+    $('encourage').textContent = d.encouragement || '练得很棒！下次继续开口说，就是进步。';
+  } catch {
+    $('encourage').textContent = '练得很棒！下次继续开口说，就是进步。';
+  }
+}
+
+$('btn-send').onclick = send;
+$('btn-hint').onclick = hint;
+$('btn-end').onclick = endSession;
+$('btn-back').onclick = () => show('view-home');
+$('btn-again').onclick = () => startChat(cur.id);
+$('btn-home').onclick = () => show('view-home');
+$('input').addEventListener('keydown', (e) => { if (e.key === 'Enter') send(); });
+
+loadScenarios().catch(() => { $('scenario-list').innerHTML = '<p style="color:#b91c1c">场景加载失败，请刷新页面。</p>'; });
+</script>
+</body>
+</html>

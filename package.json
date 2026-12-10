@@ -1,0 +1,1 @@
+{"description":"西语陪练 · 商务午餐角色扮演 — Merry Shipmas 2026","engines":{"node":">=20"},"name":"xiyu-peilian","private":true,"scripts":{"start":"node server.js"},"type":"module","version":"1.0.0"}

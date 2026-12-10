@@ -1,0 +1,458 @@
+{
+  "scenarios": [
+    {
+      "id": "pilot-在餐厅见到客户",
+      "title": "在餐厅见到客户",
+      "level": "初级",
+      "theme": "商务午餐",
+      "en": "Elías invites a client from Mexico to lunch. The client arrives at the restaurant at one o'clock. Elías welcomes him with a friendly smile and introduces himself in Spanish. 'Welcome to Madrid,' he says. 'Thank you for coming.' They sit at a table near the window. The client works for a big company in Mexico City. He is a friendly businessman, and he likes to talk about food and travel. Elías has a plan for the afternoon: first lunch, then discuss business for a short time. He wants the client to feel comfortable. 'Please, sit down,' he says. 'Let's enjoy lunch together.'",
+      "es": "Elías invita a un cliente de México a comer. El cliente llega al restaurante a la una. Elías lo recibe con una sonrisa amistosa y se presenta en español. 'Bienvenido a Madrid', dice. 'Gracias por venir'. Se sientan a una mesa junto a la ventana. El cliente trabaja para una empresa grande de Ciudad de México. Es un empresario amistoso y le gusta hablar de comida y de viajes. Elías tiene un plan para la tarde: primero el almuerzo y después discutir un poco de negocios. Quiere que el cliente se sienta cómodo. 'Por favor, siéntese', dice. 'Disfrutemos juntos del almuerzo'.",
+      "zh": "埃利亚斯邀请一位来自墨西哥的客户吃午饭。客户一点钟到达餐厅。埃利亚斯面带友好的微笑迎接他，并用西班牙语自我介绍。“欢迎来到马德里，”他说，“谢谢你来。”他们在窗边的一张桌子旁坐下。客户在墨西哥城的一家大公司工作。他是一位友好的商人，喜欢聊美食和旅行。埃利亚斯对下午有个计划：先吃午饭，然后简单谈谈生意。他希望客户感到自在。“请坐，”他说，“我们一起好好享用午餐吧。”",
+      "vocab": [
+        {
+          "en": "businessman",
+          "es": "empresario",
+          "zh": "商人"
+        },
+        {
+          "en": "comfortable",
+          "es": "cómodo",
+          "zh": "自在"
+        },
+        {
+          "en": "restaurant",
+          "es": "restaurante",
+          "zh": "餐厅"
+        },
+        {
+          "en": "afternoon",
+          "es": "tarde",
+          "zh": "下午"
+        },
+        {
+          "en": "friendly",
+          "es": "amistoso",
+          "zh": "友善"
+        },
+        {
+          "en": "business",
+          "es": "negocio",
+          "zh": "商业"
+        },
+        {
+          "en": "together",
+          "es": "juntos",
+          "zh": "一起"
+        },
+        {
+          "en": "o'clock",
+          "es": "en punto",
+          "zh": "点"
+        },
+        {
+          "en": "himself",
+          "es": "él mismo",
+          "zh": "他自己"
+        },
+        {
+          "en": "spanish",
+          "es": "español",
+          "zh": "西班牙语"
+        },
+        {
+          "en": "welcome",
+          "es": "bienvenido",
+          "zh": "欢迎"
+        },
+        {
+          "en": "company",
+          "es": "empresa",
+          "zh": "公司"
+        }
+      ],
+      "source": "pilot 2026-11-29",
+      "client": "Carlos · 墨西哥客户",
+      "opening": "¡Hola, Elías! Qué bueno verte por fin en persona. Madrid es precioso, ¿verdad?"
+    },
+    {
+      "id": "pilot-点菜与餐桌礼仪",
+      "title": "点菜与餐桌礼仪",
+      "level": "中级",
+      "theme": "商务午餐",
+      "en": "At the restaurant, the waiter brings the menu. Elías asks the client to order first. 'What do you recommend?' the client asks. The waiter smiles and talks about the food of the region: fresh fish, rice dishes, and local vegetables. Elías orders a dish of fish and a glass of wine. 'The food here is delicious,' he says. 'Please try the taste of the local wine.' The client enjoys the meal very much. In Spain, lunch is slow, and people like to talk at the table. Good table manners are important: be polite, do not hurry, and enjoy the food with the people around you. Food is not only food — it is also culture.",
+      "es": "En el restaurante, el camarero trae el menú. Elías le pide al cliente que pida primero. '¿Qué me recomienda?', pregunta el cliente. El camarero sonríe y habla de la comida de la región: pescado fresco, platos de arroz y verduras locales. Elías pide un plato de pescado y una copa de vino. 'La comida aquí es deliciosa', dice. 'Pruebe el gusto del vino local'. Al cliente le gusta mucho la comida. En España, el almuerzo es lento y a la gente le gusta hablar en la mesa. Los modales en la mesa son importantes: hay que ser cortés, no tener prisa y disfrutar de la comida con las personas que te rodean. La comida no es solo comida, también es cultura.",
+      "zh": "在餐厅里，服务员拿来了菜单。埃利亚斯请客户先点菜。“您推荐什么？”客户问。服务员笑着介绍了当地的菜：新鲜的鱼、米饭菜肴和当地蔬菜。埃利亚斯点了一份鱼和一杯葡萄酒。“这里的菜很好吃，”他说，“请尝尝当地葡萄酒的味道。”客户非常喜欢这顿饭。在西班牙，午餐吃得很慢，大家喜欢在餐桌上聊天。餐桌礼仪很重要：要有礼貌，不要匆忙，和身边的人一起享受美食。食物不只是食物，它也是一种文化。",
+      "vocab": [
+        {
+          "en": "restaurant",
+          "es": "restaurante",
+          "zh": "餐厅"
+        },
+        {
+          "en": "recommend",
+          "es": "recomendar",
+          "zh": "推荐"
+        },
+        {
+          "en": "delicious",
+          "es": "delicioso",
+          "zh": "美味的"
+        },
+        {
+          "en": "important",
+          "es": "importante",
+          "zh": "重要"
+        },
+        {
+          "en": "culture",
+          "es": "cultura",
+          "zh": "文化"
+        },
+        {
+          "en": "waiter",
+          "es": "camarero",
+          "zh": "服务员"
+        },
+        {
+          "en": "please",
+          "es": "por favor",
+          "zh": "请"
+        },
+        {
+          "en": "people",
+          "es": "personas",
+          "zh": "人"
+        },
+        {
+          "en": "polite",
+          "es": "cortés",
+          "zh": "有礼貌"
+        },
+        {
+          "en": "around",
+          "es": "alrededor",
+          "zh": "周围"
+        },
+        {
+          "en": "order",
+          "es": "orden",
+          "zh": "订购"
+        },
+        {
+          "en": "fresh",
+          "es": "fresco",
+          "zh": "新鲜"
+        }
+      ],
+      "source": "pilot 2026-11-29",
+      "client": "Carlos · 墨西哥客户",
+      "opening": "Elías, el menú se ve delicioso. ¿Qué me recomiendas? Tú conoces bien la comida de aquí."
+    },
+    {
+      "id": "pilot-午饭时谈合作",
+      "title": "午饭时谈合作",
+      "level": "中级",
+      "theme": "商务午餐",
+      "en": "After lunch, Elías and the client talk about business. The client likes the product, but he has a question about the price. 'The quality is very good,' Elías says. 'And we can offer a good price for a first order.' They discuss the agreement together. The client wants to negotiate the service for the future. 'If this works, we can work together for a long time,' he says. Elías agrees. He is happy: this is a good start. A good lunch can be the start of a successful business relationship. Good food, good talk, and respect — that is how you win a customer.",
+      "es": "Después del almuerzo, Elías y el cliente hablan de negocios. Al cliente le gusta el producto, pero tiene una pregunta sobre el precio. 'La calidad es muy buena', dice Elías. 'Y podemos ofrecer un buen precio para un primer pedido'. Discuten juntos el acuerdo. El cliente quiere negociar el servicio para el futuro. 'Si esto funciona, podemos trabajar juntos mucho tiempo', dice. Elías está de acuerdo. Está contento: es un buen comienzo. Un buen almuerzo puede ser el inicio de una relación de negocios exitosa. Buena comida, buena conversación y respeto: así se gana un cliente.",
+      "zh": "午饭后，埃利亚斯和客户谈起了生意。客户喜欢这个产品，但对价格有个问题。“质量非常好，”埃利亚斯说，“而且首次订货我们可以给个好价格。”他们一起讨论了协议。客户想就未来的服务进行谈判。“如果这次合作顺利，我们可以长期合作，”他说。埃利亚斯表示同意。他很高兴：这是个好的开始。一顿好的午饭，可以是一段成功生意关系的起点。美食、好谈话和尊重——这就是赢得客户的办法。",
+      "vocab": [
+        {
+          "en": "relationship",
+          "es": "relación",
+          "zh": "关系"
+        },
+        {
+          "en": "successful",
+          "es": "exitoso",
+          "zh": "成功"
+        },
+        {
+          "en": "agreement",
+          "es": "acuerdo",
+          "zh": "协议"
+        },
+        {
+          "en": "negotiate",
+          "es": "negociar",
+          "zh": "谈判"
+        },
+        {
+          "en": "business",
+          "es": "negocio",
+          "zh": "商业"
+        },
+        {
+          "en": "question",
+          "es": "pregunta",
+          "zh": "问题"
+        },
+        {
+          "en": "together",
+          "es": "juntos",
+          "zh": "一起"
+        },
+        {
+          "en": "customer",
+          "es": "cliente",
+          "zh": "顾客"
+        },
+        {
+          "en": "product",
+          "es": "producto",
+          "zh": "产品"
+        },
+        {
+          "en": "quality",
+          "es": "calidad",
+          "zh": "质量"
+        },
+        {
+          "en": "discuss",
+          "es": "discutir",
+          "zh": "讨论"
+        },
+        {
+          "en": "service",
+          "es": "servicio",
+          "zh": "服务"
+        }
+      ],
+      "source": "pilot 2026-11-29",
+      "client": "Carlos · 墨西哥客户",
+      "opening": "Bueno, Elías, ya comimos bien. Cuéntame, ¿cómo ves nuestra colaboración? Estoy muy interesado."
+    },
+    {
+      "id": "r2-点主菜与甜点",
+      "title": "点主菜与甜点",
+      "level": "初级",
+      "theme": "商务午餐",
+      "en": "The waiter comes back with a smile. 'Are you ready to order the main dish?' he asks. Elías nods. The client starts with a hot soup and a fresh salad. 'The chicken is excellent today,' the waiter says, 'and the steak is our best dish.' Elías orders the steak with a cheese sauce. The client asks for chicken with salt and pepper. The waiter puts a clean plate, a fork, a knife, and a spoon in front of each of them. The food arrives fast. The soup is warm, the salad is fresh, and the steak is perfect. 'This is wonderful,' the client says. For dessert, they share a sweet cheese cake. 'A good lunch,' Elías says, 'is the best way to start a good business.'",
+      "es": "El camarero vuelve con una sonrisa. '¿Están listos para pedir el plato principal?', pregunta. Elías asiente. El cliente empieza con una sopa caliente y una ensalada fresca. 'El pollo está excelente hoy', dice el camarero, 'y el filete es nuestro mejor plato'. Elías pide el filete con salsa de queso. El cliente pide pollo con sal y pimienta. El camarero pone un plato limpio, un tenedor, un cuchillo y una cuchara delante de cada uno. La comida llega rápido. La sopa está caliente, la ensalada está fresca y el filete está perfecto. 'Esto es maravilloso', dice el cliente. De postre, comparten una tarta dulce de queso. 'Un buen almuerzo', dice Elías, 'es la mejor manera de empezar un buen negocio'.",
+      "zh": "服务员微笑着回来。'你们准备好点主菜了吗？'他问。埃利亚斯点点头。客户先点了一份热汤和一份新鲜沙拉。'今天的鸡肉非常棒，'服务员说，'牛排是我们的招牌菜。'埃利亚斯点了配奶酪酱汁的牛排，客户要了加盐和胡椒的鸡肉。服务员在每人面前放上干净的盘子、叉子、刀和勺子。菜很快上来了：汤是热的，沙拉很新鲜，牛排恰到好处。'太棒了，'客户说。甜点他们分享了一块甜奶酪蛋糕。'一顿好的午饭，'埃利亚斯说，'是开启好生意的最好方式。'",
+      "vocab": [
+        {
+          "en": "soup",
+          "es": "sopa",
+          "zh": "汤"
+        },
+        {
+          "en": "salad",
+          "es": "ensalada",
+          "zh": "沙拉"
+        },
+        {
+          "en": "steak",
+          "es": "filete",
+          "zh": "牛排"
+        },
+        {
+          "en": "chicken",
+          "es": "pollo",
+          "zh": "鸡肉"
+        },
+        {
+          "en": "dessert",
+          "es": "postre",
+          "zh": "甜点"
+        },
+        {
+          "en": "sweet",
+          "es": "dulce",
+          "zh": "甜的"
+        },
+        {
+          "en": "cheese",
+          "es": "queso",
+          "zh": "奶酪"
+        },
+        {
+          "en": "plate",
+          "es": "plato",
+          "zh": "盘子"
+        },
+        {
+          "en": "fork",
+          "es": "tenedor",
+          "zh": "叉子"
+        },
+        {
+          "en": "knife",
+          "es": "cuchillo",
+          "zh": "刀"
+        },
+        {
+          "en": "spoon",
+          "es": "cuchara",
+          "zh": "勺子"
+        },
+        {
+          "en": "salt",
+          "es": "sal",
+          "zh": "盐"
+        },
+        {
+          "en": "pepper",
+          "es": "pimienta",
+          "zh": "胡椒"
+        }
+      ],
+      "source": "round-2 2026-12-10",
+      "client": "Carlos · 墨西哥客户",
+      "opening": "Elías, tengo mucha hambre. ¿Ya sabes qué vas a pedir de plato principal?"
+    },
+    {
+      "id": "r2-午餐时聊聊旅行和家庭",
+      "title": "午餐时聊聊旅行和家庭",
+      "level": "中级",
+      "theme": "商务午餐",
+      "en": "The food is on the table, and the talk is easy now. Elías asks about the client's family. 'My wife and I have one child,' the client says. 'Our child is ten, and he loves football.' Elías laughs. 'I am a husband too,' he says, 'and my wife loves the sea as much as I do.' 'Do you have a hobby?' Elías asks. 'I love to take photographs,' the client says. 'On our last holiday, I took many photographs of the sea.' Elías talks about his own childhood in a small town and his journey to Madrid. 'Travel is interesting,' he says. 'Every journey teaches you something new.' The client agrees. 'Today is a wonderful day,' he says. 'Good food, good talk, and an excellent lunch.' Elías nods. 'And a good friend,' he says with a smile.",
+      "es": "La comida está en la mesa y la conversación es fácil ahora. Elías pregunta por la familia del cliente. 'Mi esposa y yo tenemos un niño', dice el cliente. 'Nuestro niño tiene diez años y le encanta el fútbol.' Elías se ríe. 'Yo también soy marido', dice, 'y a mi esposa le encanta el mar tanto como a mí.' '¿Tiene una afición?', pregunta Elías. 'Me encanta hacer fotografías', dice el cliente. 'En nuestras últimas vacaciones, hice muchas fotografías del mar.' Elías habla de su propia infancia en un pueblo pequeño y de su viaje a Madrid. 'Viajar es interesante', dice. 'Cada viaje te enseña algo nuevo.' El cliente está de acuerdo. 'Hoy es un día maravilloso', dice. 'Buena comida, buena charla y un almuerzo excelente.' Elías asiente. 'Y un buen amigo', dice con una sonrisa.",
+      "zh": "菜上了桌，谈话也轻松起来。埃利亚斯问起客户的家庭。'我和妻子有一个孩子，'客户说，'我们的孩子十岁了，很喜欢足球。'埃利亚斯笑了。'我也是个丈夫，'他说，'我妻子和我一样喜欢大海。''你有什么爱好吗？'埃利亚斯问。'我喜欢拍照，'客户说，'上次度假，我拍了很多大海的照片。'埃利亚斯讲起自己在小镇的童年和来马德里的旅程。'旅行很有意思，'他说，'每一次旅行都能学到新东西。'客户表示赞同。'今天真是美好的一天，'他说，'好吃的饭菜、愉快的谈话，还有一顿很棒的午餐。'埃利亚斯点点头：'还有一位好朋友，'他笑着说。",
+      "vocab": [
+        {
+          "en": "family",
+          "es": "familia",
+          "zh": "家庭"
+        },
+        {
+          "en": "wife",
+          "es": "esposa",
+          "zh": "妻子"
+        },
+        {
+          "en": "husband",
+          "es": "marido",
+          "zh": "丈夫"
+        },
+        {
+          "en": "child",
+          "es": "niño",
+          "zh": "孩子"
+        },
+        {
+          "en": "hobby",
+          "es": "afición",
+          "zh": "爱好"
+        },
+        {
+          "en": "interesting",
+          "es": "interesante",
+          "zh": "有趣的"
+        },
+        {
+          "en": "journey",
+          "es": "viaje",
+          "zh": "旅程"
+        },
+        {
+          "en": "holiday",
+          "es": "vacaciones",
+          "zh": "假期"
+        },
+        {
+          "en": "photograph",
+          "es": "fotografía",
+          "zh": "照片"
+        },
+        {
+          "en": "childhood",
+          "es": "infancia",
+          "zh": "童年"
+        },
+        {
+          "en": "wonderful",
+          "es": "maravilloso",
+          "zh": "美好的"
+        },
+        {
+          "en": "excellent",
+          "es": "excelente",
+          "zh": "很棒的"
+        },
+        {
+          "en": "today",
+          "es": "hoy",
+          "zh": "今天"
+        }
+      ],
+      "source": "round-2 2026-12-10",
+      "client": "Carlos · 墨西哥客户",
+      "opening": "Elías, me encanta hablar contigo. Cuéntame, ¿tienes familia? ¿Te gusta viajar?"
+    },
+    {
+      "id": "r2-晚餐庆祝签约成功",
+      "title": "晚餐庆祝签约成功",
+      "level": "中级",
+      "theme": "商务午餐",
+      "en": "That evening, Elías is the host of a small dinner. It is a celebration: the client has signed the contract, and now they are partners. The restaurant is crowded and a little noisy, but the atmosphere is warm and happy. 'Welcome to our celebration dinner,' Elías says. The chef comes out of the kitchen to say hello. The main dish is a big fish with rice, and everyone says it is perfect. 'I am delighted,' the client says. 'This is the best dinner of my trip.' After dinner, they have a drink at the bar and talk about the future. 'To our new business,' Elías says, and they raise their glasses. A good lunch starts a deal, but a good dinner celebrates it.",
+      "es": "Esa noche, Elías es el anfitrión de una pequeña cena. Es una celebración: el cliente ha firmado el contrato y ahora son socios. El restaurante está lleno de gente y un poco ruidoso, pero la atmósfera es cálida y alegre. 'Bienvenidos a nuestra cena de celebración', dice Elías. El cocinero sale de la cocina a saludar. El plato principal es un pescado grande con arroz, y todos dicen que está perfecto. 'Estoy encantado', dice el cliente. 'Esta es la mejor cena de mi viaje.' Después de la cena, toman una copa en el bar y hablan del futuro. 'Por nuestro nuevo negocio', dice Elías, y levantan sus copas. Un buen almuerzo empieza un negocio, pero una buena cena lo celebra.",
+      "zh": "那天晚上，埃利亚斯是一场小型晚宴的主人。这是一场庆祝：客户已经签了合同，现在他们是合作伙伴。餐厅里人很多，有点吵，但气氛温暖愉快。'欢迎来到我们的庆祝晚宴，'埃利亚斯说。厨师从厨房出来打招呼。主菜是一条配米饭的大鱼，大家都说非常完美。'我很高兴，'客户说，'这是我这次旅行中最好的一顿晚餐。'晚饭后，他们在酒吧喝了一杯，聊起未来。'为我们的新生意干杯，'埃利亚斯说，大家举起了酒杯。一顿好的午饭开启一笔生意，而一顿好的晚饭庆祝它。",
+      "vocab": [
+        {
+          "en": "dinner",
+          "es": "cena",
+          "zh": "晚餐"
+        },
+        {
+          "en": "celebration",
+          "es": "celebración",
+          "zh": "庆祝"
+        },
+        {
+          "en": "host",
+          "es": "anfitrión",
+          "zh": "主人"
+        },
+        {
+          "en": "perfect",
+          "es": "perfecto",
+          "zh": "完美的"
+        },
+        {
+          "en": "delighted",
+          "es": "encantado",
+          "zh": "高兴的"
+        },
+        {
+          "en": "atmosphere",
+          "es": "atmósfera",
+          "zh": "气氛"
+        },
+        {
+          "en": "crowded",
+          "es": "lleno de gente",
+          "zh": "拥挤的"
+        },
+        {
+          "en": "noisy",
+          "es": "ruidoso",
+          "zh": "嘈杂的"
+        },
+        {
+          "en": "chef",
+          "es": "cocinero",
+          "zh": "厨师"
+        },
+        {
+          "en": "kitchen",
+          "es": "cocina",
+          "zh": "厨房"
+        },
+        {
+          "en": "main",
+          "es": "principal",
+          "zh": "主要的"
+        },
+        {
+          "en": "bar",
+          "es": "bar",
+          "zh": "酒吧"
+        }
+      ],
+      "source": "round-2 2026-12-10",
+      "client": "Carlos · 合作伙伴",
+      "opening": "¡Elías, brindemos! Firmamos el contrato y ahora somos socios. ¡Salud!"
+    }
+  ]
+}
