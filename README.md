@@ -28,4 +28,4 @@ cd ~/workspace/merry-shipmas/spanish-tutor
 
 ## Deploy
 
-Not deployed yet — see `DEPLOY.md` for the options and the exact step Shen must take.
+Live on Railway (verified 2026-12-11 00:34 and again 07:49 HKT): https://xiyu-peilian-production.up.railway.app — homepage, 6 scenarios and chat all working; `/api/health` returns `{"status":"ok"}`. Free trial ($5 / 30 days); the service sleeps after 5–10 min idle, so open it once before a demo to wake it. See `DEPLOY.md` for the deployment history and alternatives.

@@ -2,7 +2,32 @@
 
 本地已验证通过（见 README）。公网地址需要你动手做两件事，Bros 不能代你登录：
 
-## 首选：Altare（免费容器，GitHub 自动部署）
+## 首选：Railway（免费额度，2026-12-11 更新）
+
+Render 新账号部署时强制弹 Add Card，改走 Railway，代码不用改：
+
+1. 打开 railway.app，用 GitHub 账号登录（不用绑卡）。
+2. New Project → Deploy from GitHub repo，选 `xiyu-peilian` 仓库（会提示装 Railway 的 GitHub App，按提示装）。
+3. Railway 会用仓库里的 Dockerfile 自动部署。
+4. 点进这个服务 → Variables，加变量 `GROQ_API_KEY`，值就是你刚在 Groq 新建的那把 key（只填在这里）。
+5. Settings → Networking → Generate Domain，拿到 `https://xxx.up.railway.app` 地址发我。
+
+注意：新账号是 $5 试用额度、不绑卡，跑黑客松这一周够用；免费服务 5–10 分钟没人访问会休眠，下个人打开要等一会儿唤醒。试用期过后服务会停，到时再看要不要绑卡或换地方。
+
+## 备选：Render（2026-12-11 新账号点 Deploy 就弹 Add Card，暂弃）
+
+Altare 在 2026-12-10 深夜卡在手机验证循环里（反复提示等几分钟），先不用它了（Render 步骤留档，暂不用）：
+
+1. 打开 render.com，用 GitHub 账号注册登录（不用绑卡、不用手机验证）。
+2. New → Web Service，选 `xiyu-peilian` 仓库，Region 选 Singapore，Instance Type 选 Free。
+3. Build Command 留空或填 `npm install`（项目零依赖），Start Command 填 `npm start`（即 `node server.js`）。
+4. Environment 里加一个变量：名字 `GROQ_API_KEY`，值是你的 Groq API key（2026-11-30 在 console.groq.com 建的；找不到就在那重新生成一个免费的）。千万别把 key 贴到 GitHub、聊天记录或任何公开地方，只填在这里。
+5. 点 Create Web Service，等部署完成，Render 会给一个 `https://xxx.onrender.com` 地址。打开能看到 6 个场景、能聊天，就是成功了。
+6. 把这个地址告诉 Bros，Bros 帮你写进提交材料。
+
+注意：免费档 15 分钟没人访问会休眠，下一个人打开要等 30–60 秒唤醒，属正常。提交演示前先自己打开一次把它唤醒。
+
+## 曾首选：Altare（2026-12-10 深夜验证卡住，暂弃）
 
 你 2026-12-06 已用 tssypy123@gmail.com 注册过 Altare，还没用过。
 
