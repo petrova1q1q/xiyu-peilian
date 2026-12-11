@@ -68,6 +68,7 @@ async function callGroq(messages, maxTokens = 600) {
           model: MODEL,
           messages,
           temperature: 0.7,
+          reasoning_effort: 'low',
           max_tokens: maxTokens,
           response_format: { type: 'json_object' },
         }),
@@ -136,7 +137,7 @@ const server = createServer(async (req, res) => {
       const { scenarios } = await loadScenarios();
       const scenario = scenarios.find((s) => s.id === scenarioId) || scenarios[0];
       const msgs = [{ role: 'system', content: chatSystemPrompt(scenario) }, ...truncHistory(history), { role: 'user', content: String(userText) }];
-      const out = await callGroq(msgs, 600);
+      const out = await callGroq(msgs, 1200);
       return jsonResponse(res, 200, {
         reply: typeof out.reply === 'string' && out.reply.trim() ? out.reply.trim() : 'Perdona, ¿puedes repetirlo?',
         correction: out.correction && typeof out.correction === 'object' ? out.correction : null,
@@ -149,7 +150,7 @@ const server = createServer(async (req, res) => {
       const { scenarios } = await loadScenarios();
       const scenario = scenarios.find((s) => s.id === scenarioId) || scenarios[0];
       const msgs = [{ role: 'system', content: hintSystemPrompt(scenario) }, ...truncHistory(history)];
-      const out = await callGroq(msgs, 200);
+      const out = await callGroq(msgs, 1200);
       return jsonResponse(res, 200, {
         suggestion: typeof out.suggestion === 'string' && out.suggestion.trim() ? out.suggestion.trim() : '¿Me cuentas más sobre eso?',
       });
@@ -164,7 +165,7 @@ const server = createServer(async (req, res) => {
         { role: 'system', content: summarySystemPrompt() },
         { role: 'user', content: `Conversación:\n${transcript}\n\nCorrecciones: ${corrText || 'ninguna'}` },
       ];
-      const out = await callGroq(msgs, 300);
+      const out = await callGroq(msgs, 1200);
       return jsonResponse(res, 200, {
         encouragement: typeof out.encouragement === 'string' && out.encouragement.trim() ? out.encouragement.trim() : '练得很棒！下次继续开口说，就是进步。',
       });
