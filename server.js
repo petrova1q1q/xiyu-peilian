@@ -104,8 +104,8 @@ function chatSystemPrompt(scenario) {
 ${level}
 Responde SIEMPRE en español, 2-4 frases, como Carlos en la conversación. Nunca cambies al inglés ni al chino. No salgas del personaje ni expliques que eres una IA.
 Devuelve SOLO un objeto JSON con esta forma exacta:
-{"reply": "tu respuesta en español como Carlos", "correction": null}
-Si el último mensaje de Elías tiene un error REAL de gramática o vocabulario en español, pon correction como {"original": "su frase con el error", "fixed": "la frase corregida", "note": "una explicación de una línea en chino"}. Corrige como máximo UN error por mensaje. Ignora la falta de tildes y los errores de tipeo pequeños. Si no hay error real, correction es null. Si Elías escribe en chino o inglés, anímalo en español a intentarlo en español y correction es null.`;
+{"reply": "tu respuesta en español como Carlos", "correction": null, "verdict": "natural"}
+Si el último mensaje de Elías tiene un error REAL de gramática o vocabulario en español, pon correction como {"original": "su frase con el error", "fixed": "la frase corregida", "note": "una explicación de una línea en chino"} y verdict es "corrected". Corrige como máximo UN error por mensaje. Ignora la falta de tildes y los errores de tipeo pequeños. Si su español no tiene error real, correction es null y verdict es "natural". Si Elías escribe en chino o inglés, anímalo en español a intentarlo en español, correction es null y verdict es "not_spanish".`;
 }
 
 function hintSystemPrompt(scenario) {
@@ -141,6 +141,9 @@ const server = createServer(async (req, res) => {
       return jsonResponse(res, 200, {
         reply: typeof out.reply === 'string' && out.reply.trim() ? out.reply.trim() : 'Perdona, ¿puedes repetirlo?',
         correction: out.correction && typeof out.correction === 'object' ? out.correction : null,
+        verdict: out.correction && typeof out.correction === 'object'
+          ? 'corrected'
+          : (['natural', 'not_spanish'].includes(out.verdict) ? out.verdict : 'natural'),
       });
     }
 
