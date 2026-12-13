@@ -133,6 +133,7 @@ let cur = null;          // current scenario
 let history = [];        // {role:'user'|'assistant', text}
 let corrections = [];    // {original, fixed, note}
 let usedVocab = new Set();
+let hintStage = 0;       // 0 none, 1 word shown, 2 sentence shown
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) => s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
@@ -164,7 +165,8 @@ async function loadScenarios() {
 function startChat(id) {
   cur = SCENARIOS.find((s) => s.id === id);
   if (!cur) return;
-  history = []; corrections = []; usedVocab = new Set();
+  history = []; corrections = []; usedVocab = new Set(); hintStage = 0;
+  $('btn-hint').textContent = '提示';
   $('chat-title').textContent = cur.title;
   $('chat-sub').textContent = `${cur.client} · ${cur.level}`;
   $('story-text').textContent = cur.es;
@@ -252,6 +254,7 @@ async function send() {
     if (!r.ok) throw new Error(d.error || '请求失败');
     addMsg('assistant', d.reply, cur.client);
     history.push({ role: 'assistant', text: d.reply });
+    hintStage = 0; $('btn-hint').textContent = '提示';
     if (d.correction) { corrections.push(d.correction); addCorrection(d.correction); }
     else if (d.verdict === 'natural') addVerdictNote();
   } catch (e) {
@@ -265,22 +268,34 @@ async function send() {
 
 async function hint() {
   if ($('btn-hint').disabled) return;
+  const stage = hintStage >= 1 ? 2 : 1;
   $('btn-hint').disabled = true;
   $('btn-hint').textContent = '想想…';
   try {
     const r = await fetch('/api/hint', {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ scenarioId: cur.id, history }),
+      body: JSON.stringify({ scenarioId: cur.id, history, stage }),
     });
     const d = await r.json();
     if (!r.ok) throw new Error(d.error || '请求失败');
-    $('input').value = d.suggestion;
+    hintStage = stage;
+    if (stage === 1) {
+      const div = document.createElement('div');
+      div.className = 'corr';
+      div.innerHTML = `<b>提示词</b>：${esc(d.word)}${d.meaning ? '（' + esc(d.meaning) + '）' : ''}<br>先试着自己说，还卡住就再点一次提示看整句。`;
+      $('msgs').appendChild(div);
+      $('msgs').scrollTop = $('msgs').scrollHeight;
+      $('btn-hint').textContent = '再提示';
+    } else {
+      $('input').value = d.suggestion;
+      $('btn-hint').textContent = '提示';
+    }
     $('input').focus();
   } catch (e) {
     showErr('提示没拿到：' + e.message);
+    $('btn-hint').textContent = hintStage >= 1 ? '再提示' : '提示';
   } finally {
     $('btn-hint').disabled = false;
-    $('btn-hint').textContent = '提示';
   }
 }
 

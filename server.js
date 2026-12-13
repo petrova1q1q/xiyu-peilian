@@ -102,13 +102,16 @@ function chatSystemPrompt(scenario) {
   const level = LEVEL_GUIDE[scenario.level] || LEVEL_GUIDE['中级'];
   return `Eres Carlos, un cliente mexicano amable. Estás almorzando con Elías, un vendedor chino que está aprendiendo español. Escena: ${scenario.title}. Contexto: ${scenario.es}
 ${level}
-Responde SIEMPRE en español, 2-4 frases, como Carlos en la conversación. Nunca cambies al inglés ni al chino. No salgas del personaje ni expliques que eres una IA.
+Responde SIEMPRE en español, 2-4 frases, como Carlos en la conversación. Nunca cambies al inglés ni al chino. No salgas del personaje ni expliques que eres una IA. Sé lógicamente consistente con lo que Elías dice: si él dice que es de Madrid, no digas "yo también" de México; usa "también" solo cuando de verdad comparten lo mismo.
 Devuelve SOLO un objeto JSON con esta forma exacta:
 {"reply": "tu respuesta en español como Carlos", "correction": null, "verdict": "natural"}
 Si el último mensaje de Elías tiene un error REAL de gramática o vocabulario en español, pon correction como {"original": "su frase con el error", "fixed": "la frase corregida", "note": "una explicación de una línea en chino"} y verdict es "corrected". Corrige como máximo UN error por mensaje. Ignora la falta de tildes y los errores de tipeo pequeños. Si su español no tiene error real, correction es null y verdict es "natural". Si Elías escribe en chino o inglés, anímalo en español a intentarlo en español, correction es null y verdict es "not_spanish".`;
 }
 
-function hintSystemPrompt(scenario) {
+function hintSystemPrompt(scenario, stage) {
+  if (stage === 1) {
+    return `Eres un profesor de español. Elías está practicando español con su cliente Carlos durante un almuerzo de negocios. Escena: ${scenario.title}. Elías está bloqueado y necesita SOLO una palabra útil en español para empezar su respuesta, adecuada para su nivel (${scenario.level}), usando si es posible una palabra de la escena. Devuelve SOLO un objeto JSON: {"word": "la palabra en español", "meaning": "su significado en chino, muy breve"}. Sin explicaciones.`;
+  }
   return `Eres un profesor de español. Elías está practicando español con su cliente Carlos durante un almuerzo de negocios. Escena: ${scenario.title}. Sugiere UNA frase natural en español que Elías podría enviar ahora, adecuada para su nivel (${scenario.level}), usando si es posible una palabra de la escena. Devuelve SOLO un objeto JSON: {"suggestion": "la frase en español"}. Sin explicaciones.`;
 }
 
@@ -149,11 +152,17 @@ const server = createServer(async (req, res) => {
 
     if (pathname === '/api/hint' && req.method === 'POST') {
       const body = await parseJsonBody(req);
-      const { scenarioId, history = [] } = body;
+      const { scenarioId, history = [], stage = 2 } = body;
       const { scenarios } = await loadScenarios();
       const scenario = scenarios.find((s) => s.id === scenarioId) || scenarios[0];
-      const msgs = [{ role: 'system', content: hintSystemPrompt(scenario) }, ...truncHistory(history)];
+      const msgs = [{ role: 'system', content: hintSystemPrompt(scenario, stage === 1 ? 1 : 2) }, ...truncHistory(history)];
       const out = await callGroq(msgs, 1200);
+      if (stage === 1) {
+        return jsonResponse(res, 200, {
+          word: typeof out.word === 'string' && out.word.trim() ? out.word.trim() : 'cuéntame',
+          meaning: typeof out.meaning === 'string' ? out.meaning.trim() : '',
+        });
+      }
       return jsonResponse(res, 200, {
         suggestion: typeof out.suggestion === 'string' && out.suggestion.trim() ? out.suggestion.trim() : '¿Me cuentas más sobre eso?',
       });
