@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>西语陪练 · 商务午餐角色扮演</title>
+<title>西语陪练 · 8个场景角色扮演</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   :root {
@@ -46,6 +46,9 @@
   .msg.ai { background: var(--bubble-ai); border: 1px solid var(--line); align-self: flex-start; border-bottom-left-radius: 4px; }
   .msg.me { background: var(--bubble-me); align-self: flex-end; border-bottom-right-radius: 4px; }
   .msg .who { font-size: 11px; color: var(--muted); display: block; margin-bottom: 3px; }
+  .speak { border: 1px solid var(--line); background: #fff; border-radius: 99px; cursor: pointer; font-size: 13px; padding: 2px 9px; margin-left: 8px; vertical-align: middle; }
+  .speak:active { background: var(--accent-soft); }
+  .speak.playing { background: var(--accent-soft); border-color: var(--accent); }
   .corr { align-self: flex-end; max-width: 85%; background: #fef3c7; border: 1px solid #fcd34d; border-radius: 10px; padding: 8px 11px; font-size: 13px; line-height: 1.5; }
   .corr b { color: #92400e; }
   .corr .fix { color: var(--green); }
@@ -80,8 +83,8 @@
   <!-- ============ HOME ============ -->
   <div id="view-home">
     <header>
-      <h1>西语陪练 <span>· 商务午餐</span></h1>
-      <p>你扮演销售 Elías，和 AI 扮演的墨西哥客户 Carlos 一边吃午饭一边聊生意。开口说西语，说错了会有人轻轻纠正你。</p>
+      <h1>西语陪练 <span>· 8个场景</span></h1>
+      <p>你扮演 Elías，和 AI 扮演的 Carlos 聊天练西语：商务午餐、坐火车去海边、参观古城，一共 8 个场景。开口说，说错了会有人轻轻纠正你；点 🔊 还能听 Carlos 朗读。</p>
     </header>
     <main id="scenario-list"><p style="color:var(--muted)">正在加载场景…</p></main>
     <footer>AI 陪练 · 内容来自你的英西场景语料库 · Merry Shipmas 2026</footer>
@@ -122,6 +125,7 @@
       <div class="row">
         <button class="btn" id="btn-again" style="flex:1">再练一次</button>
         <button class="btn ghost" id="btn-home" style="flex:1">换个场景</button>
+        <button class="btn ghost" id="btn-share" style="flex:1">复制成绩</button>
       </div>
     </main>
   </div>
@@ -199,10 +203,40 @@ function markVocabUsed(text) {
   renderChips();
 }
 
+let speakingBtn = null;
+function pickSpanishVoice() {
+  const vs = window.speechSynthesis ? speechSynthesis.getVoices() : [];
+  return vs.find((v) => /^es[-_]ES/i.test(v.lang)) || vs.find((v) => /^es[-_]MX/i.test(v.lang)) || vs.find((v) => /^es/i.test(v.lang)) || null;
+}
+if (window.speechSynthesis) speechSynthesis.onvoiceschanged = () => pickSpanishVoice();
+function speak(text, btn) {
+  if (!window.speechSynthesis) { showErr('这个浏览器不支持朗读，换 Chrome 或 Safari 试试。'); return; }
+  if (speakingBtn === btn && speechSynthesis.speaking) { speechSynthesis.cancel(); return; }
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  const voice = pickSpanishVoice();
+  if (voice) u.voice = voice;
+  u.lang = voice ? voice.lang : 'es-ES';
+  u.rate = 0.92;
+  speakingBtn = btn;
+  if (btn) { btn.classList.add('playing'); btn.textContent = '⏹'; }
+  const done = () => { if (btn) { btn.classList.remove('playing'); btn.textContent = '🔊'; } if (speakingBtn === btn) speakingBtn = null; };
+  u.onend = done; u.onerror = done;
+  speechSynthesis.speak(u);
+}
+function speakBtn(text) {
+  const b = document.createElement('button');
+  b.className = 'speak'; b.type = 'button'; b.textContent = '🔊';
+  b.title = '朗读这句'; b.setAttribute('aria-label', '朗读这句西语');
+  b.onclick = () => speak(text, b);
+  return b;
+}
+
 function addMsg(role, text, who) {
   const div = document.createElement('div');
   div.className = 'msg ' + (role === 'user' ? 'me' : 'ai');
   div.innerHTML = `<span class="who">${esc(who || (role === 'user' ? '你 Elías' : cur.client))}</span>${esc(text)}`;
+  if (role === 'assistant') div.appendChild(speakBtn(text));
   $('msgs').appendChild(div);
   $('msgs').scrollTop = $('msgs').scrollHeight;
 }
@@ -211,6 +245,7 @@ function addCorrection(c) {
   const div = document.createElement('div');
   div.className = 'corr';
   div.innerHTML = `<b>小纠正</b><br>你说：${esc(c.original)}<br><span class="fix">可以说：${esc(c.fixed)}</span><br>${esc(c.note || '')}`;
+  div.appendChild(speakBtn(c.fixed));
   $('msgs').appendChild(div);
   $('msgs').scrollTop = $('msgs').scrollHeight;
 }
@@ -324,10 +359,18 @@ async function endSession() {
 $('btn-send').onclick = send;
 $('btn-hint').onclick = hint;
 $('btn-end').onclick = endSession;
-$('btn-back').onclick = () => show('view-home');
+$('btn-back').onclick = () => { if (window.speechSynthesis) speechSynthesis.cancel(); show('view-home'); };
 $('btn-again').onclick = () => startChat(cur.id);
 $('btn-home').onclick = () => show('view-home');
 $('input').addEventListener('keydown', (e) => { if (e.key === 'Enter') send(); });
+
+$('btn-share').onclick = async () => {
+  const turns = history.filter((m) => m.role === 'user').length;
+  const text = `我在「西语陪练」练了《${cur.title}》：对话 ${turns} 轮，用对生词 ${usedVocab.size}/${cur.vocab.length}，被纠正 ${corrections.length} 次。开口说，就是进步。`;
+  try { await navigator.clipboard.writeText(text); $('btn-share').textContent = '已复制 ✓'; }
+  catch { window.prompt('复制这段成绩：', text); }
+  setTimeout(() => { $('btn-share').textContent = '复制成绩'; }, 2000);
+};
 
 loadScenarios().catch(() => { $('scenario-list').innerHTML = '<p style="color:#b91c1c">场景加载失败，请刷新页面。</p>'; });
 </script>
