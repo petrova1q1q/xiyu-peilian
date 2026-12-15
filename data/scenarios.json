@@ -453,6 +453,154 @@
       "source": "round-2 2026-12-10",
       "client": "Carlos · 合作伙伴",
       "opening": "¡Elías, brindemos! Firmamos el contrato y ahora somos socios. ¡Salud!"
+    },
+    {
+      "id": "travel-坐火车去海边",
+      "title": "坐火车去海边",
+      "level": "初级",
+      "theme": "旅行",
+      "en": "On Saturday morning, Elías and Carlos take a train to the sea. The station is busy, but they find their seats easily. Elías puts his bag above the seat and looks out of the window. 'I love the train,' Carlos says. 'It is fast and comfortable.' The journey takes two hours. Outside, they see green fields, small villages, and then the blue sea. At the beach, the sun is warm and the water is clear. They walk on the sand, swim for a while, and eat fish at a small restaurant near the port. 'This is the best weekend,' Elías says. Carlos laughs. 'Next time, we bring our families.'",
+      "es": "El sábado por la mañana, Elías y Carlos toman un tren hacia el mar. La estación está llena de gente, pero encuentran sus asientos fácilmente. Elías pone su bolsa encima del asiento y mira por la ventana. 'Me encanta el tren', dice Carlos. 'Es rápido y cómodo.' El viaje dura dos horas. Fuera ven campos verdes, pueblos pequeños y después el mar azul. En la playa, el sol calienta y el agua está clara. Caminan por la arena, nadan un rato y comen pescado en un restaurante pequeño cerca del puerto. 'Este es el mejor fin de semana', dice Elías. Carlos se ríe. 'La próxima vez traemos a nuestras familias.'",
+      "zh": "周六早上，埃利亚斯和卡洛斯坐火车去海边。车站人很多，但他们很容易找到了座位。埃利亚斯把包放在座位上方，看着窗外。'我喜欢火车，'卡洛斯说，'又快又舒服。'旅程要两个小时。窗外是绿色的田野、小村庄，然后是蓝色的大海。在海滩上，阳光温暖，海水清澈。他们在沙滩上散步，游了一会儿泳，在港口附近的小餐厅吃鱼。'这是最好的周末，'埃利亚斯说。卡洛斯笑了：'下次我们带家人一起来。'",
+      "vocab": [
+        {
+          "en": "train",
+          "es": "tren",
+          "zh": "火车"
+        },
+        {
+          "en": "station",
+          "es": "estación",
+          "zh": "车站"
+        },
+        {
+          "en": "seat",
+          "es": "asiento",
+          "zh": "座位"
+        },
+        {
+          "en": "window",
+          "es": "ventana",
+          "zh": "窗户"
+        },
+        {
+          "en": "journey",
+          "es": "viaje",
+          "zh": "旅程"
+        },
+        {
+          "en": "beach",
+          "es": "playa",
+          "zh": "海滩"
+        },
+        {
+          "en": "sand",
+          "es": "arena",
+          "zh": "沙子"
+        },
+        {
+          "en": "swim",
+          "es": "nadar",
+          "zh": "游泳"
+        },
+        {
+          "en": "port",
+          "es": "puerto",
+          "zh": "港口"
+        },
+        {
+          "en": "weekend",
+          "es": "fin de semana",
+          "zh": "周末"
+        },
+        {
+          "en": "village",
+          "es": "pueblo",
+          "zh": "村庄"
+        },
+        {
+          "en": "bag",
+          "es": "bolsa",
+          "zh": "包"
+        }
+      ],
+      "source": "ship4 2026-12-15",
+      "client": "Carlos · 朋友",
+      "opening": "¡Elías, qué día tan bonito! ¿Listo para el tren? El mar nos espera."
+    },
+    {
+      "id": "travel-参观古城",
+      "title": "参观古城",
+      "level": "中级",
+      "theme": "旅行",
+      "en": "On Sunday, Carlos takes Elías to visit an old town near Madrid. The streets are narrow and full of history. They walk up to the castle on the hill and look at the view: red roofs, a tall church tower, and mountains far away. 'This castle is eight hundred years old,' Carlos says. In the main square, there is a market with cheese, bread, and flowers. Elías buys a small gift for his wife and takes photographs of the old bridge over the river. They drink coffee in a café and talk about history. 'Every stone here has a story,' Elías says. Carlos nods. 'That is why I love this place. It is small, but it is alive.'",
+      "es": "El domingo, Carlos lleva a Elías a visitar un pueblo antiguo cerca de Madrid. Las calles son estrechas y están llenas de historia. Suben al castillo en la colina y miran la vista: tejados rojos, una torre alta de iglesia y montañas a lo lejos. 'Este castillo tiene ochocientos años', dice Carlos. En la plaza principal hay un mercado con queso, pan y flores. Elías compra un regalo pequeño para su esposa y hace fotografías del puente antiguo sobre el río. Toman un café en una cafetería y hablan de historia. 'Cada piedra aquí tiene una historia', dice Elías. Carlos asiente. 'Por eso me encanta este lugar. Es pequeño, pero está vivo.'",
+      "zh": "周日，卡洛斯带埃利亚斯去参观马德里附近的一座古城。街道狭窄，充满历史。他们爬上山丘上的城堡看风景：红屋顶、高高的教堂塔楼和远处的山。'这座城堡有八百年历史了，'卡洛斯说。主广场上有个市场，卖奶酪、面包和鲜花。埃利亚斯给妻子买了个小礼物，拍了河上古桥的照片。他们在咖啡馆喝咖啡，聊起历史。'这里的每块石头都有故事，'埃利亚斯说。卡洛斯点点头：'所以我喜欢这个地方。它小，但充满生机。'",
+      "vocab": [
+        {
+          "en": "castle",
+          "es": "castillo",
+          "zh": "城堡"
+        },
+        {
+          "en": "history",
+          "es": "historia",
+          "zh": "历史"
+        },
+        {
+          "en": "street",
+          "es": "calle",
+          "zh": "街道"
+        },
+        {
+          "en": "narrow",
+          "es": "estrecho",
+          "zh": "狭窄的"
+        },
+        {
+          "en": "hill",
+          "es": "colina",
+          "zh": "山丘"
+        },
+        {
+          "en": "view",
+          "es": "vista",
+          "zh": "风景"
+        },
+        {
+          "en": "tower",
+          "es": "torre",
+          "zh": "塔楼"
+        },
+        {
+          "en": "square",
+          "es": "plaza",
+          "zh": "广场"
+        },
+        {
+          "en": "market",
+          "es": "mercado",
+          "zh": "市场"
+        },
+        {
+          "en": "bridge",
+          "es": "puente",
+          "zh": "桥"
+        },
+        {
+          "en": "river",
+          "es": "río",
+          "zh": "河流"
+        },
+        {
+          "en": "gift",
+          "es": "regalo",
+          "zh": "礼物"
+        }
+      ],
+      "source": "ship4 2026-12-15",
+      "client": "Carlos · 朋友",
+      "opening": "Elías, hoy te enseño mi pueblo favorito. ¿Te gusta la historia?"
     }
   ]
 }
