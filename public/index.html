@@ -95,7 +95,7 @@
     <div class="chatbar">
       <button class="btn ghost small" id="btn-back">‹ 返回</button>
       <div class="t"><b id="chat-title"></b><span id="chat-sub"></span></div>
-      <button class="btn small" id="btn-end">结束</button>
+      <button class="btn ghost small" id="btn-end">结束总结</button>
     </div>
     <details class="story" id="story-box"><summary>情景短文（点开读一读）</summary><div id="story-text" style="margin-top:6px"></div></details>
     <div id="err-box" class="err hidden"></div>
@@ -239,6 +239,7 @@ function addMsg(role, text, who) {
   if (role === 'assistant') div.appendChild(speakBtn(text));
   $('msgs').appendChild(div);
   $('msgs').scrollTop = $('msgs').scrollHeight;
+  return div;
 }
 
 function addCorrection(c) {
@@ -270,7 +271,7 @@ async function send() {
   const text = inp.value.trim();
   if (!text || $('btn-send').disabled) return;
   inp.value = '';
-  addMsg('user', text, '你 Elías');
+  const userBubble = addMsg('user', text, '你 Elías');
   history.push({ role: 'user', text });
   markVocabUsed(text);
   $('btn-send').disabled = true;
@@ -294,7 +295,13 @@ async function send() {
     else if (d.verdict === 'natural') addVerdictNote();
   } catch (e) {
     typing.remove();
-    showErr('没收到回复：' + e.message + '，请再试一次。');
+    history.pop();
+    if (userBubble) userBubble.remove();
+    inp.value = text;
+    const eb = $('err-box');
+    eb.innerHTML = '没收到回复：' + esc(e.message) + '。你的输入已恢复。 <button class="btn small" id="btn-retry" type="button">重试发送</button>';
+    eb.classList.remove('hidden');
+    $('btn-retry').onclick = () => { eb.classList.add('hidden'); send(); };
   } finally {
     $('btn-send').disabled = false;
     $('input').focus();
@@ -322,7 +329,16 @@ async function hint() {
       $('msgs').scrollTop = $('msgs').scrollHeight;
       $('btn-hint').textContent = '再提示';
     } else {
-      $('input').value = d.suggestion;
+      const draft = $('input').value.trim();
+      if (draft && draft !== d.suggestion && !window.confirm('整句提示会覆盖你已写的内容，确定覆盖吗？取消则保留草稿，提示句会显示在对话里。')) {
+        const div = document.createElement('div');
+        div.className = 'corr';
+        div.innerHTML = `<b>提示整句</b>：${esc(d.suggestion)}<br>你的草稿已保留，改一改再发。`;
+        $('msgs').appendChild(div);
+        $('msgs').scrollTop = $('msgs').scrollHeight;
+      } else {
+        $('input').value = d.suggestion;
+      }
       $('btn-hint').textContent = '提示';
     }
     $('input').focus();
@@ -358,8 +374,18 @@ async function endSession() {
 
 $('btn-send').onclick = send;
 $('btn-hint').onclick = hint;
-$('btn-end').onclick = endSession;
-$('btn-back').onclick = () => { if (window.speechSynthesis) speechSynthesis.cancel(); show('view-home'); };
+$('btn-end').onclick = () => {
+  const turns = history.filter((m) => m.role === 'user').length;
+  if (turns > 0 && !window.confirm('结束这次练习并看总结吗？')) return;
+  if (window.speechSynthesis) speechSynthesis.cancel();
+  endSession();
+};
+$('btn-back').onclick = () => {
+  const turns = history.filter((m) => m.role === 'user').length;
+  if (turns > 0 && !window.confirm('返回会丢掉这次练习进度，确定返回吗？')) return;
+  if (window.speechSynthesis) speechSynthesis.cancel();
+  show('view-home');
+};
 $('btn-again').onclick = () => startChat(cur.id);
 $('btn-home').onclick = () => show('view-home');
 $('input').addEventListener('keydown', (e) => { if (e.key === 'Enter') send(); });
