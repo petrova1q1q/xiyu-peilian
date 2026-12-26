@@ -133,6 +133,24 @@
 </div>
 <script>
 let SCENARIOS = [];
+const PARAMS = new URLSearchParams(location.search);
+const LANG = PARAMS.get('lang') === 'en' ? 'en' : 'zh';
+const EN_TITLES = {'在餐厅见到客户':'Meeting a Client at a Restaurant','点菜与餐桌礼仪':'Ordering Food & Table Manners','午饭时谈合作':'Talking Business Over Lunch','点主菜与甜点':'Ordering the Main Course & Dessert','午餐时聊聊旅行和家庭':'Small Talk: Travel & Family','晚餐庆祝签约成功':'Celebrating a Signed Deal at Dinner','坐火车去海边':'Taking a Train to the Coast','参观古城':'Visiting an Old Town'};
+const EN_SLUGS = {'meeting-client':'在餐厅见到客户','ordering-food':'点菜与餐桌礼仪','business-lunch':'午饭时谈合作','main-course-dessert':'点主菜与甜点','small-talk':'午餐时聊聊旅行和家庭','celebrating-deal':'晚餐庆祝签约成功','train-coast':'坐火车去海边','old-town':'参观古城'};
+const T = LANG === 'en' ? {hint:'Hint',again:'More hint',thinking:'Thinking…',you:'You',corr:'Small correction',yousaid:'You said: ',cansay:'Try: ',natural:'✓ That sounded natural',typing:'Carlos is replying…',fail:'Request failed',noreply:'No reply: ',restored:'. Your text is back. ',retry:'Retry',hintword:'Hint word',tryfirst:'Try saying it yourself first. Tap Hint again for a full sentence.',hintsent:'Hint sentence',draftkept:'Your draft is kept — tweak it and send.',overwrite:'The full-sentence hint will replace what you wrote. Replace it? Cancel keeps your draft and shows the hint in the chat.',hintfail:'Hint failed: ',scene:'Scene: ',corrections:'Corrections this time',nocorr:'Nothing to fix — that was idiomatic!',great:'Great practice! Keep speaking up next time — that is progress.',endconfirm:'End this practice and see your summary?',backconfirm:'Going back loses this practice. Go back?',copied:'Copied ✓',copy:'Copy result',share:(t,n,u,v,c)=>`I practised "${t}" on Spanish Scene Practice: ${n} turns, ${u}/${v} new words used, ${c} corrections. Speaking up is progress.`,loadfail:'Failed to load scenes. Please refresh.',tts:'This browser cannot read aloud. Try Chrome or Safari.',read:'Read this line',loading:'Loading scenes…',start:'Start practising →',words:'new words',story:'Scene story (tap to read)',vocab:'New words · tap to insert (turns green when used)',placeholder:'Reply to Carlos in Spanish…',send:'Send',back:'‹ Back',end:'Summary',homeTitle:'Spanish Scene Practice <span>· 8 scenes</span>',homeIntro:'You play Elías, chatting in Spanish with Carlos, an AI conversation partner: business lunch, a train to the coast, an old town — 8 scenes in all. Speak up, get gentle corrections, tap 🔊 to hear Carlos read aloud.',footer:'AI conversation partner · Speak up, get corrected gently',sumTitle:'How did it go?',turns:'Turns',usedwords:'Words used',corrN:'Corrections',againBtn:'Practise again',homeBtn:'Change scene'}
+: {hint:'提示',again:'再提示',thinking:'想想…',you:'你 Elías',corr:'小纠正',yousaid:'你说：',cansay:'可以说：',natural:'✓ 这句说得很自然',typing:'Carlos 正在回复…',fail:'请求失败',noreply:'没收到回复：',restored:'。你的输入已恢复。',retry:'重试发送',hintword:'提示词',tryfirst:'先试着自己说，还卡住就再点一次提示看整句。',hintsent:'提示整句',draftkept:'你的草稿已保留，改一改再发。',overwrite:'整句提示会覆盖你已写的内容，确定覆盖吗？取消则保留草稿，提示句会显示在对话里。',hintfail:'提示没拿到：',scene:'场景：',corrections:'本次纠正',nocorr:'没有需要纠正的地方，表达很地道！',great:'练得很棒！下次继续开口说，就是进步。',endconfirm:'结束这次练习并看总结吗？',backconfirm:'返回会丢掉这次练习进度，确定返回吗？',copied:'已复制 ✓',copy:'复制成绩',share:(t,n,u,v,c)=>`我在「西语陪练」练了《${t}》：对话 ${n} 轮，用对生词 ${u}/${v}，被纠正 ${c} 次。开口说，就是进步。`,loadfail:'场景加载失败，请刷新页面。',tts:'这个浏览器不支持朗读，换 Chrome 或 Safari 试试。',read:'朗读这句',loading:'正在加载场景…',start:'开始练习 →',words:'个生词',story:'情景短文（点开读一读）',vocab:'本场景生词 · 点一下插进输入框（用过的会变绿）',placeholder:'用西语回复 Carlos…',send:'发送',back:'‹ 返回',end:'结束总结',homeTitle:'西语陪练 <span>· 8个场景</span>',homeIntro:'你扮演 Elías，和 AI 扮演的 Carlos 聊天练西语：商务午餐、坐火车去海边、参观古城，一共 8 个场景。开口说，说错了会有人轻轻纠正你；点 🔊 还能听 Carlos 朗读。',footer:'AI 陪练 · 内容来自你的英西场景语料库 · Merry Shipmas 2026',sumTitle:'这次练得怎么样',turns:'对话轮次',usedwords:'用到的生词',corrN:'纠正次数',againBtn:'再练一次',homeBtn:'换个场景'};
+const titleOf = (s) => LANG === 'en' ? (EN_TITLES[s.title] || s.title) : s.title;
+function applyStaticText(){ if(LANG!=='en') return; document.documentElement.lang='en'; document.title='Spanish Scene Practice · 8 scenes';
+ const q=(sel)=>document.querySelector(sel);
+ q('#view-home h1').innerHTML=T.homeTitle; q('#view-home header p').textContent=T.homeIntro;
+ q('#view-home footer').textContent=T.footer; $('scenario-list').innerHTML='<p style="color:var(--muted)">'+T.loading+'</p>';
+ $('btn-back').textContent=T.back; $('btn-end').textContent=T.end;
+ q('#story-box summary').textContent=T.story; q('.vocab .vt').textContent=T.vocab;
+ $('input').placeholder=T.placeholder; $('btn-hint').textContent=T.hint; $('btn-send').textContent=T.send;
+ q('#view-summary h1').textContent=T.sumTitle;
+ const stats=document.querySelectorAll('#view-summary .stat span'); stats[0].textContent=T.turns; stats[1].textContent=T.usedwords; stats[2].textContent=T.corrN;
+ $('btn-again').textContent=T.againBtn; $('btn-home').textContent=T.homeBtn; $('btn-share').textContent=T.copy; }
+
 let cur = null;          // current scenario
 let history = [];        // {role:'user'|'assistant', text}
 let corrections = [];    // {original, fixed, note}
@@ -155,25 +173,27 @@ async function loadScenarios() {
   const list = $('scenario-list');
   list.innerHTML = SCENARIOS.map((s) => `
     <div class="card">
-      <h2>${esc(s.title)}</h2>
-      <p>${esc(s.zh.split('。')[0])}。</p>
+      <h2>${esc(titleOf(s))}</h2>
+      <p>${esc(LANG==='en' ? (s.en||'').split('.')[0]+'.' : s.zh.split('。')[0]+'。')}</p>
       <div class="meta">
         <span class="badge level-${esc(s.level)}">${esc(s.level)}</span>
-        <span class="client">${esc(s.client)} · ${s.vocab.length} 个生词</span>
+        <span class="client">${esc(s.client)} · ${s.vocab.length} ${T.words}</span>
       </div>
-      <button class="btn" data-start="${esc(s.id)}">开始练习 →</button>
+      <button class="btn" data-start="${esc(s.id)}">${T.start}</button>
     </div>`).join('');
   list.querySelectorAll('[data-start]').forEach((b) => b.onclick = () => startChat(b.dataset.start));
+  const slug = PARAMS.get('scene');
+  if (slug && EN_SLUGS[slug]) { const t = SCENARIOS.find((s) => s.title === EN_SLUGS[slug]); if (t) startChat(t.id); }
 }
 
 function startChat(id) {
   cur = SCENARIOS.find((s) => s.id === id);
   if (!cur) return;
   history = []; corrections = []; usedVocab = new Set(); hintStage = 0;
-  $('btn-hint').textContent = '提示';
-  $('chat-title').textContent = cur.title;
+  $('btn-hint').textContent = T.hint;
+  $('chat-title').textContent = titleOf(cur);
   $('chat-sub').textContent = `${cur.client} · ${cur.level}`;
-  $('story-text').textContent = cur.es;
+  $('story-text').textContent = LANG==='en' ? (cur.en||cur.es) : cur.es;
   $('msgs').innerHTML = '';
   $('err-box').classList.add('hidden');
   renderChips();
@@ -186,7 +206,7 @@ function startChat(id) {
 
 function renderChips() {
   $('chips').innerHTML = cur.vocab.map((v, i) =>
-    `<button class="chip${usedVocab.has(i) ? ' used' : ''}" data-i="${i}"><b>${esc(v.es)}</b> <span>${esc(v.zh)}</span></button>`).join('');
+    `<button class="chip${usedVocab.has(i) ? ' used' : ''}" data-i="${i}"><b>${esc(v.es)}</b> <span>${esc(LANG==='en' ? (v.en||'') : v.zh)}</span></button>`).join('');
   $('chips').querySelectorAll('.chip').forEach((c) => c.onclick = () => {
     const v = cur.vocab[+c.dataset.i];
     const inp = $('input');
@@ -210,7 +230,7 @@ function pickSpanishVoice() {
 }
 if (window.speechSynthesis) speechSynthesis.onvoiceschanged = () => pickSpanishVoice();
 function speak(text, btn) {
-  if (!window.speechSynthesis) { showErr('这个浏览器不支持朗读，换 Chrome 或 Safari 试试。'); return; }
+  if (!window.speechSynthesis) { showErr(T.tts); return; }
   if (speakingBtn === btn && speechSynthesis.speaking) { speechSynthesis.cancel(); return; }
   speechSynthesis.cancel();
   const u = new SpeechSynthesisUtterance(text);
@@ -227,7 +247,7 @@ function speak(text, btn) {
 function speakBtn(text) {
   const b = document.createElement('button');
   b.className = 'speak'; b.type = 'button'; b.textContent = '🔊';
-  b.title = '朗读这句'; b.setAttribute('aria-label', '朗读这句西语');
+  b.title = T.read; b.setAttribute('aria-label', T.read);
   b.onclick = () => speak(text, b);
   return b;
 }
@@ -235,7 +255,7 @@ function speakBtn(text) {
 function addMsg(role, text, who) {
   const div = document.createElement('div');
   div.className = 'msg ' + (role === 'user' ? 'me' : 'ai');
-  div.innerHTML = `<span class="who">${esc(who || (role === 'user' ? '你 Elías' : cur.client))}</span>${esc(text)}`;
+  div.innerHTML = `<span class="who">${esc(who || (role === 'user' ? T.you : cur.client))}</span>${esc(text)}`;
   if (role === 'assistant') div.appendChild(speakBtn(text));
   $('msgs').appendChild(div);
   $('msgs').scrollTop = $('msgs').scrollHeight;
@@ -245,7 +265,7 @@ function addMsg(role, text, who) {
 function addCorrection(c) {
   const div = document.createElement('div');
   div.className = 'corr';
-  div.innerHTML = `<b>小纠正</b><br>你说：${esc(c.original)}<br><span class="fix">可以说：${esc(c.fixed)}</span><br>${esc(c.note || '')}`;
+  div.innerHTML = `<b>${T.corr}</b><br>${T.yousaid}${esc(c.original)}<br><span class="fix">${T.cansay}${esc(c.fixed)}</span><br>${esc(c.note || '')}`;
   div.appendChild(speakBtn(c.fixed));
   $('msgs').appendChild(div);
   $('msgs').scrollTop = $('msgs').scrollHeight;
@@ -254,7 +274,7 @@ function addCorrection(c) {
 function addVerdictNote() {
   const div = document.createElement('div');
   div.className = 'vnote';
-  div.textContent = '✓ 这句说得很自然';
+  div.textContent = T.natural;
   $('msgs').appendChild(div);
   $('msgs').scrollTop = $('msgs').scrollHeight;
 }
@@ -271,26 +291,26 @@ async function send() {
   const text = inp.value.trim();
   if (!text || $('btn-send').disabled) return;
   inp.value = '';
-  const userBubble = addMsg('user', text, '你 Elías');
+  const userBubble = addMsg('user', text, T.you);
   history.push({ role: 'user', text });
   markVocabUsed(text);
   $('btn-send').disabled = true;
   const typing = document.createElement('div');
   typing.className = 'typing';
-  typing.textContent = 'Carlos 正在回复…';
+  typing.textContent = T.typing;
   $('msgs').appendChild(typing);
   $('msgs').scrollTop = $('msgs').scrollHeight;
   try {
     const r = await fetch('/api/chat', {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ scenarioId: cur.id, level: cur.level, history, userText: text }),
+      body: JSON.stringify({ scenarioId: cur.id, level: cur.level, history, userText: text, lang: LANG }),
     });
     const d = await r.json();
     typing.remove();
-    if (!r.ok) throw new Error(d.error || '请求失败');
+    if (!r.ok) throw new Error(d.error || T.fail);
     addMsg('assistant', d.reply, cur.client);
     history.push({ role: 'assistant', text: d.reply });
-    hintStage = 0; $('btn-hint').textContent = '提示';
+    hintStage = 0; $('btn-hint').textContent = T.hint;
     if (d.correction) { corrections.push(d.correction); addCorrection(d.correction); }
     else if (d.verdict === 'natural') addVerdictNote();
   } catch (e) {
@@ -299,7 +319,7 @@ async function send() {
     if (userBubble) userBubble.remove();
     inp.value = text;
     const eb = $('err-box');
-    eb.innerHTML = '没收到回复：' + esc(e.message) + '。你的输入已恢复。 <button class="btn small" id="btn-retry" type="button">重试发送</button>';
+    eb.innerHTML = T.noreply + esc(e.message) + T.restored + ' <button class="btn small" id="btn-retry" type="button">' + T.retry + '</button>';
     eb.classList.remove('hidden');
     $('btn-retry').onclick = () => { eb.classList.add('hidden'); send(); };
   } finally {
@@ -312,39 +332,39 @@ async function hint() {
   if ($('btn-hint').disabled) return;
   const stage = hintStage >= 1 ? 2 : 1;
   $('btn-hint').disabled = true;
-  $('btn-hint').textContent = '想想…';
+  $('btn-hint').textContent = T.thinking;
   try {
     const r = await fetch('/api/hint', {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ scenarioId: cur.id, history, stage }),
+      body: JSON.stringify({ scenarioId: cur.id, history, stage, lang: LANG }),
     });
     const d = await r.json();
-    if (!r.ok) throw new Error(d.error || '请求失败');
+    if (!r.ok) throw new Error(d.error || T.fail);
     hintStage = stage;
     if (stage === 1) {
       const div = document.createElement('div');
       div.className = 'corr';
-      div.innerHTML = `<b>提示词</b>：${esc(d.word)}${d.meaning ? '（' + esc(d.meaning) + '）' : ''}<br>先试着自己说，还卡住就再点一次提示看整句。`;
+      div.innerHTML = `<b>${T.hintword}</b>：${esc(d.word)}${d.meaning ? ' (' + esc(d.meaning) + ')' : ''}<br>${T.tryfirst}`;
       $('msgs').appendChild(div);
       $('msgs').scrollTop = $('msgs').scrollHeight;
-      $('btn-hint').textContent = '再提示';
+      $('btn-hint').textContent = T.again;
     } else {
       const draft = $('input').value.trim();
-      if (draft && draft !== d.suggestion && !window.confirm('整句提示会覆盖你已写的内容，确定覆盖吗？取消则保留草稿，提示句会显示在对话里。')) {
+      if (draft && draft !== d.suggestion && !window.confirm(T.overwrite)) {
         const div = document.createElement('div');
         div.className = 'corr';
-        div.innerHTML = `<b>提示整句</b>：${esc(d.suggestion)}<br>你的草稿已保留，改一改再发。`;
+        div.innerHTML = `<b>${T.hintsent}</b>：${esc(d.suggestion)}<br>${T.draftkept}`;
         $('msgs').appendChild(div);
         $('msgs').scrollTop = $('msgs').scrollHeight;
       } else {
         $('input').value = d.suggestion;
       }
-      $('btn-hint').textContent = '提示';
+      $('btn-hint').textContent = T.hint;
     }
     $('input').focus();
   } catch (e) {
-    showErr('提示没拿到：' + e.message);
-    $('btn-hint').textContent = hintStage >= 1 ? '再提示' : '提示';
+    showErr(T.hintfail + e.message);
+    $('btn-hint').textContent = hintStage >= 1 ? T.again : T.hint;
   } finally {
     $('btn-hint').disabled = false;
   }
@@ -352,23 +372,23 @@ async function hint() {
 
 async function endSession() {
   const turns = history.filter((m) => m.role === 'user').length;
-  $('sum-sub').textContent = `场景：${cur.title} · ${cur.client}`;
+  $('sum-sub').textContent = `${T.scene}${titleOf(cur)} · ${cur.client}`;
   $('st-turns').textContent = turns;
   $('st-vocab').textContent = `${usedVocab.size}/${cur.vocab.length}`;
   $('st-corr').textContent = corrections.length;
   $('corlist').innerHTML = corrections.length
-    ? '<b>本次纠正</b><br>' + corrections.map((c) => `· ${esc(c.original)} → <span style="color:var(--green)">${esc(c.fixed)}</span>（${esc(c.note || '')}）`).join('<br>')
-    : '<b>本次纠正</b><br>没有需要纠正的地方，表达很地道！';
+    ? '<b>' + T.corrections + '</b><br>' + corrections.map((c) => `· ${esc(c.original)} → <span style="color:var(--green)">${esc(c.fixed)}</span> (${esc(c.note || '')})`).join('<br>')
+    : '<b>' + T.corrections + '</b><br>' + T.nocorr;
   show('view-summary');
   try {
     const r = await fetch('/api/summary', {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ history, corrections }),
+      body: JSON.stringify({ history, corrections, lang: LANG }),
     });
     const d = await r.json();
-    $('encourage').textContent = d.encouragement || '练得很棒！下次继续开口说，就是进步。';
+    $('encourage').textContent = d.encouragement || T.great;
   } catch {
-    $('encourage').textContent = '练得很棒！下次继续开口说，就是进步。';
+    $('encourage').textContent = T.great;
   }
 }
 
@@ -376,13 +396,13 @@ $('btn-send').onclick = send;
 $('btn-hint').onclick = hint;
 $('btn-end').onclick = () => {
   const turns = history.filter((m) => m.role === 'user').length;
-  if (turns > 0 && !window.confirm('结束这次练习并看总结吗？')) return;
+  if (turns > 0 && !window.confirm(T.endconfirm)) return;
   if (window.speechSynthesis) speechSynthesis.cancel();
   endSession();
 };
 $('btn-back').onclick = () => {
   const turns = history.filter((m) => m.role === 'user').length;
-  if (turns > 0 && !window.confirm('返回会丢掉这次练习进度，确定返回吗？')) return;
+  if (turns > 0 && !window.confirm(T.backconfirm)) return;
   if (window.speechSynthesis) speechSynthesis.cancel();
   show('view-home');
 };
@@ -392,13 +412,14 @@ $('input').addEventListener('keydown', (e) => { if (e.key === 'Enter') send(); }
 
 $('btn-share').onclick = async () => {
   const turns = history.filter((m) => m.role === 'user').length;
-  const text = `我在「西语陪练」练了《${cur.title}》：对话 ${turns} 轮，用对生词 ${usedVocab.size}/${cur.vocab.length}，被纠正 ${corrections.length} 次。开口说，就是进步。`;
-  try { await navigator.clipboard.writeText(text); $('btn-share').textContent = '已复制 ✓'; }
-  catch { window.prompt('复制这段成绩：', text); }
-  setTimeout(() => { $('btn-share').textContent = '复制成绩'; }, 2000);
+  const text = T.share(titleOf(cur), turns, usedVocab.size, cur.vocab.length, corrections.length);
+  try { await navigator.clipboard.writeText(text); $('btn-share').textContent = T.copied; }
+  catch { window.prompt(T.copy + ':', text); }
+  setTimeout(() => { $('btn-share').textContent = T.copy; }, 2000);
 };
 
-loadScenarios().catch(() => { $('scenario-list').innerHTML = '<p style="color:#b91c1c">场景加载失败，请刷新页面。</p>'; });
+applyStaticText();
+loadScenarios().catch(() => { $('scenario-list').innerHTML = '<p style="color:#b91c1c">' + T.loadfail + '</p>'; });
 </script>
 </body>
 </html>
