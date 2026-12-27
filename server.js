@@ -38,22 +38,79 @@ async function loadScenarios() {
   return scenariosCache;
 }
 
+// Page uses only inline script/style + same-origin fetch + speechSynthesis,
+// so CSP can stay tight apart from 'unsafe-inline' for its own inline code.
+const SECURITY_HEADERS = {
+  'Content-Security-Policy': "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'",
+  'X-Content-Type-Options': 'nosniff',
+  'X-Frame-Options': 'DENY',
+  'Referrer-Policy': 'same-origin',
+};
+
 function jsonResponse(res, status, obj) {
   const payload = JSON.stringify(obj);
   res.writeHead(status, { 'Content-Type': 'application/json; charset=utf-8', 'Content-Length': Buffer.byteLength(payload) });
   res.end(payload);
 }
 
+const MAX_BODY_BYTES = 64 * 1024;
+
 async function parseJsonBody(req) {
   const chunks = [];
-  for await (const chunk of req) chunks.push(chunk);
+  let size = 0;
+  let tooLarge = false;
+  for await (const chunk of req) {
+    size += chunk.length;
+    if (size > MAX_BODY_BYTES) {
+      tooLarge = true;
+      chunks.length = 0; // stop storing, keep draining so the 413 reaches the client
+      if (size > 1024 * 1024) { req.destroy(); break; }
+    } else if (!tooLarge) {
+      chunks.push(chunk);
+    }
+  }
+  if (tooLarge) {
+    const e = new Error('request body too large');
+    e.statusCode = 413;
+    throw e;
+  }
   const data = Buffer.concat(chunks).toString();
   return JSON.parse(data || '{}');
 }
 
+// Simple per-IP fixed-window rate limit for the Groq-backed POST endpoints.
+// Normal practice pace is one message every few seconds; 20/min is generous.
+// Behind Railway's proxy the client IP is the first X-Forwarded-For entry.
+// A forged header can dodge this, but the goal is stopping casual quota
+// burning, not stopping a determined attacker.
+const RATE_LIMIT = 20;
+const RATE_WINDOW_MS = 60 * 1000;
+const rateBuckets = new Map();
+
+function clientIp(req) {
+  const xff = req.headers['x-forwarded-for'];
+  if (typeof xff === 'string' && xff.trim()) return xff.split(',')[0].trim();
+  return req.socket.remoteAddress || 'unknown';
+}
+
+function rateLimited(req) {
+  const now = Date.now();
+  if (rateBuckets.size > 10000) {
+    for (const [ip, b] of rateBuckets) if (now >= b.resetAt) rateBuckets.delete(ip);
+  }
+  const ip = clientIp(req);
+  let bucket = rateBuckets.get(ip);
+  if (!bucket || now >= bucket.resetAt) {
+    bucket = { count: 0, resetAt: now + RATE_WINDOW_MS };
+    rateBuckets.set(ip, bucket);
+  }
+  bucket.count += 1;
+  return bucket.count > RATE_LIMIT ? Math.ceil((bucket.resetAt - now) / 1000) : 0;
+}
+
 function truncHistory(history) {
   if (!Array.isArray(history)) return [];
-  return history.slice(-12).map((m) => ({ role: m.role === 'assistant' ? 'assistant' : 'user', content: String(m.text || m.content || '') })).filter((m) => m.content);
+  return history.slice(-12).map((m) => ({ role: m.role === 'assistant' ? 'assistant' : 'user', content: String(m.text || m.content || '').slice(0, 2000) })).filter((m) => m.content);
 }
 
 async function callGroq(messages, maxTokens = 600) {
@@ -120,15 +177,24 @@ function summarySystemPrompt(lang) {
 }
 
 const server = createServer(async (req, res) => {
+  for (const [name, value] of Object.entries(SECURITY_HEADERS)) res.setHeader(name, value);
   try {
     const parsed = new URL(req.url, `http://${req.headers.host}`);
     const pathname = decodeURIComponent(parsed.pathname);
 
-    if (pathname === '/api/health' && req.method === 'GET') {
+    if (req.method === 'POST' && ['/api/chat', '/api/hint', '/api/summary'].includes(pathname)) {
+      const retryAfter = rateLimited(req);
+      if (retryAfter > 0) {
+        res.setHeader('Retry-After', String(retryAfter));
+        return jsonResponse(res, 429, { error: '请求太频繁，请稍后再试' });
+      }
+    }
+
+    if (pathname === '/api/health' && (req.method === 'GET' || req.method === 'HEAD')) {
       return jsonResponse(res, 200, { status: 'ok' });
     }
 
-    if (pathname === '/api/scenarios' && req.method === 'GET') {
+    if (pathname === '/api/scenarios' && (req.method === 'GET' || req.method === 'HEAD')) {
       const data = await loadScenarios();
       return jsonResponse(res, 200, data);
     }
@@ -139,7 +205,7 @@ const server = createServer(async (req, res) => {
       if (!userText || !String(userText).trim()) return jsonResponse(res, 400, { error: 'empty message' });
       const { scenarios } = await loadScenarios();
       const scenario = scenarios.find((s) => s.id === scenarioId) || scenarios[0];
-      const msgs = [{ role: 'system', content: chatSystemPrompt(scenario, lang) }, ...truncHistory(history), { role: 'user', content: String(userText) }];
+      const msgs = [{ role: 'system', content: chatSystemPrompt(scenario, lang) }, ...truncHistory(history), { role: 'user', content: String(userText).slice(0, 2000) }];
       const out = await callGroq(msgs, 1200);
       return jsonResponse(res, 200, {
         reply: typeof out.reply === 'string' && out.reply.trim() ? out.reply.trim() : 'Perdona, ¿puedes repetirlo?',
@@ -184,7 +250,7 @@ const server = createServer(async (req, res) => {
     }
 
     // ---- static files ----
-    if (req.method === 'GET') {
+    if (req.method === 'GET' || req.method === 'HEAD') {
       let rel = pathname === '/' ? 'index.html' : pathname.replace(/^\/+/, '');
       const filePath = normalize(join(PUBLIC_ROOT, rel));
       if (!filePath.startsWith(PUBLIC_ROOT + sep) && filePath !== PUBLIC_ROOT) {
@@ -194,8 +260,8 @@ const server = createServer(async (req, res) => {
         const st = await stat(filePath);
         const fp = st.isDirectory() ? join(filePath, 'index.html') : filePath;
         const data = await readFile(fp);
-        res.writeHead(200, { 'Content-Type': MIME[extname(fp)] || 'application/octet-stream' });
-        return res.end(data);
+        res.writeHead(200, { 'Content-Type': MIME[extname(fp)] || 'application/octet-stream', 'Content-Length': data.length });
+        return res.end(req.method === 'HEAD' ? undefined : data);
       } catch {
         res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
         return res.end('Not Found');
@@ -205,6 +271,7 @@ const server = createServer(async (req, res) => {
     res.writeHead(404, { 'Content-Type': 'application/json' });
     res.end(JSON.stringify({ error: 'not found' }));
   } catch (e) {
+    if (e.statusCode === 413) return jsonResponse(res, 413, { error: '请求内容太长' });
     console.error('server error:', e.message);
     jsonResponse(res, 502, { error: 'AI 服务暂时不可用，请稍后再试' });
   }
